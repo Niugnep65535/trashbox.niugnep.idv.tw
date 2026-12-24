@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1 id="t">點一下有驚喜</h1>
+    <audio id="bgMusic" src="lightdance.mp3" loop></audio>
+    <img
+    src="kuso.jpg"
+    alt="駭死我力"
+    id="a"
+    style="position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; object-fit: cover;" hidden>
+
+    <script>
+    const audio = document.getElementById('bgMusic');
+
+    const unlockAudio = () => {
+        audio.play();
+        document.removeEventListener('click', unlockAudio);
+        document.removeEventListener('touchstart', unlockAudio);
+
+        document.getElementById('a').hidden = false;
+    };
+
+    document.addEventListener('click', unlockAudio);
+    document.addEventListener('touchstart', unlockAudio);
+
+    document.addEventListener('click', unlockAudio);
+    document.addEventListener('touchstart', unlockAudio);
+    </script>
+
+</body>
+</html>
